@@ -1,0 +1,22 @@
+# Ignore npm/yarn scraps
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# Ignore planning files
+/documents
+
+# Ignore build files
+.next
+.contentlayer
+.content-collections
+.vercel
+.vscode
+
+# Ignore build steps
+public/log
+public/index.xml
+
+# Ignore sensitive files
+.env
