@@ -10,10 +10,16 @@ import { formatDateFull } from "src/lib/format"
 
 const LazyVisual = dynamic(() => import("src/components/heat-distortion"))
 
-const roles = [
+type Role = {
+  name: string
+  href?: string
+  period: string
+}
+
+const roles: Role[] = [
   {
     name: "Iranicard",
-    period: "2026 – now",
+    period: "2026 – Present",
   },
   {
     name: "ZarinPal",
@@ -23,8 +29,6 @@ const roles = [
     name: "Mohaymen ICT",
     period: "2022 – 2024",
   },
-
-
 ]
 
 export default async function HomePage() {
