@@ -1,24 +1,20 @@
 export const siteData = {
-  title: "Ross Zurowski",
-  description: "Designer and developer from Toronto.",
-  email: "ross@rosszurowski.com",
-  url: "https://rosszurowski.com",
+  title: "Ali Mirzaei",
+  description: "SRE and DevOps Engineer",
+  email: "mirzaeim.al@gmail.com",
+  url: "https://alimirzaeiy.ir",
   socialLinks: [
     {
       title: "Email",
-      href: "mailto:ross@rosszurowski.com",
+      href: "mailto:mirzaeim.al@gmail.com",
     },
     {
       title: "GitHub",
-      href: "https://github.com/rosszurowski",
+      href: "https://github.com/alimirzaeiy",
     },
     {
-      title: "Bluesky",
-      href: "https://bsky.app/profile/rosszurowski.com",
-    },
-    {
-      title: "Are.na",
-      href: "https://www.are.na/ross-zurowski",
+      title: "LinkedIn",
+      href: "https://linkedin.com/in/ali-mirzaei-45a32679",
     },
   ],
 }
