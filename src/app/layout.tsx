@@ -12,7 +12,7 @@ export default function RootLayout({ children }: Props) {
   return (
     <html lang="en">
       <body>
-        <PlausibleProvider domain="rosszurowski.com">
+        <PlausibleProvider domain="alimirzaeiy.ir">
           <Providers>{children}</Providers>
         </PlausibleProvider>
       </body>
@@ -28,7 +28,7 @@ export function generateMetadata(): Metadata {
       template: `%s – ${siteData.title}`,
     },
     description: siteData.description,
-    authors: [{ name: "Ross Zurowski" }],
+    authors: [{ name: siteData.title }],
     openGraph: {
       title: siteData.title,
       siteName: siteData.title,

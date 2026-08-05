@@ -12,20 +12,19 @@ const LazyVisual = dynamic(() => import("src/components/heat-distortion"))
 
 const roles = [
   {
-    name: "Oblique",
-    period: "2025 – Now",
+    name: "Iranicard",
+    period: "2026 – now",
   },
   {
-    name: "Freelance",
-    period: "2024 – 2025",
+    name: "ZarinPal",
+    period: "2024 – 2026",
   },
   {
-    name: "Tailscale",
-    href: "https://tailscale.com",
-    period: "2019 – 2024",
+    name: "Mohaymen ICT",
+    period: "2022 – 2024",
   },
-  { name: "Watsi", href: "https://watsi.org", period: "2016 – 2018" },
-  { name: "Format", href: "https://format.com", period: "2013 – 2016" },
+
+
 ]
 
 export default async function HomePage() {
@@ -42,7 +41,7 @@ export default async function HomePage() {
             <Squiggle />
           </header>
           <div className="mb-12">
-            <h1 className="mb-1">Ross Zurowski</h1>
+            <h1 className="mb-1">{siteData.title}</h1>
             <ul className="flex space-x-2 text-xs opacity-75">
               {siteData.socialLinks.map((link) => (
                 <li key={link.href}>
@@ -52,12 +51,10 @@ export default async function HomePage() {
             </ul>
           </div>
           <div className="mb-12 text-balance">
-            <p>Designer and developer from Toronto.</p>
             <p>
-              Working on Oblique and{" "}
-              <ExternalLink title="Valise" href="https://valise.works" />.
-              Before that, I worked on peer-to-peer networking tools at{" "}
-              <ExternalLink title="Tailscale" href="https://tailscale.com" />.
+              DevOps and SRE Engineer with 4+ years of experience designing,
+              automating, and operating Kubernetes-based production
+              environments, CI/CD platforms, and cloud infrastructure.
             </p>
           </div>
           <div className="mb-6">
@@ -89,27 +86,14 @@ export default async function HomePage() {
             </ul>
           </div>
           <Section title="Recent projects">
-            <ExternalLink title="Valise" href="https://valise.works" />,{" "}
-            <ExternalLink title="html.green" href="https://html.green" />, plus
-            sites for{" "}
-            <ExternalLink title="Towards" href="https://towards.info" />,{" "}
-            <ExternalLink title="Hannah" href="https://hannahlee.ca" />, and{" "}
-            <ExternalLink title="Brian" href="https://sholis.com" />.
-          </Section>
-          <Section title="Recent writing">
-            {allBlogPosts
-              .sort((a, b) => b.date.localeCompare(a.date))
-              .map((post, i, arr) => (
-                <Fragment key={post.slug}>
-                  <Link href={post.url}>{post.title}</Link>
-                  <span className="pl-2 opacity-50">{post.year}</span>
-                  {i !== arr.length - 1 && <br />}
-                </Fragment>
-              ))}
+            <ExternalLink title="Iranicard" href="https://www.iranicard.ir/" />,{" "},
+            <ExternalLink title="IranExchange" href="https://iranexchange.com/" />,{" "}
+            <ExternalLink title="Pateh" href="https://www.pateh.com/" />, and{" "}
+            <ExternalLink title="ZarinBit" href="https://www.zarinbit.com/" />.
           </Section>
           <Section title="Recent interests">
-            Sync engines, D&D, the history of Toronto & the Great Lakes Region,
-            intellectual community, and smashed potatoes.
+            Secret management, observability, cloud-native technologies, distributed systems,
+            and developer experience.
           </Section>
           <footer className="text-xs opacity-75">
             <p>
