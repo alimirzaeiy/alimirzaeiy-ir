@@ -92,7 +92,8 @@ export default async function HomePage() {
           <Section title="Recent projects">
             <ExternalLink title="Iranicard" href="https://www.iranicard.ir/" />,{" "},
             <ExternalLink title="IranExchange" href="https://iranexchange.com/" />,{" "}
-            <ExternalLink title="Pateh" href="https://www.pateh.com/" />, and{" "}
+            <ExternalLink title="Pateh" href="https://www.pateh.com/" />,{" "}
+            <ExternalLink title="Shepa" href="https://shepa.com/" />, and{" "}            
             <ExternalLink title="ZarinBit" href="https://www.zarinbit.com/" />.
           </Section>
           <Section title="Recent interests">

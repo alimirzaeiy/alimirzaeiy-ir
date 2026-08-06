@@ -14,7 +14,7 @@ export const siteData = {
     },
     {
       title: "LinkedIn",
-      href: "https://linkedin.com/in/ali-mirzaei-45a32679",
+      href: "http://linkedin.com/in/ali-mirzaei-45a32679",
     },
   ],
 }
