@@ -102,10 +102,10 @@ export default async function HomePage() {
           </Section>
           <footer className="text-xs opacity-75">
             <p>
-              Last updated {buildDate}. Past versions available{" "}
+              Download {" "}
               <ExternalLink
-                title="on GitHub"
-                href="https://github.com/rosszurowski/rosszurowski.com/releases"
+                title="My full CV"
+                href="https://flowcv.com/resume/bnt1j7n98emo"
               />
               .
             </p>
