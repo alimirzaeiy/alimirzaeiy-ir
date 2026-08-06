@@ -111,7 +111,9 @@ export default function HomePage() {
             </button>
           </header>
           <div className="mb-12">
-            <h1 className={`mb-1 ${isPersian ? "font-semibold" : ""}`}>
+            <h1
+              className={isPersian ? "mb-[3px] text-xl font-bold" : "mb-1"}
+            >
               {isPersian ? "علی میرزائی" : siteData.title}
             </h1>
             <ul className="flex gap-2 text-xs opacity-75">
@@ -133,7 +135,11 @@ export default function HomePage() {
             <ul>
               {roles.map((role) => (
                 <li className="relative flex" key={role.name}>
-                  <span className="me-4 inline-block w-36 tabular-nums">
+                  <span
+                    className={`me-4 inline-block w-36 ${
+                      isPersian ? "tracking-tight" : "tabular-nums"
+                    }`}
+                  >
                     {isPersian ? role.periodFa : role.period}
                   </span>
                   <span className="inline-block w-32">
