@@ -112,7 +112,7 @@ export default function HomePage() {
           </header>
           <div className="mb-12">
             <h1
-              className={isPersian ? "mb-[3px] text-xl font-bold" : "mb-1"}
+              className={isPersian ? "mb-[5px] text-xl font-normal" : "mb-1"}
             >
               {isPersian ? "علی میرزائی" : siteData.title}
             </h1>
