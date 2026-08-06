@@ -2,6 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "Vazirmatn";
+  src: url("/fonts/vazirmatn-arabic-400-normal.woff2") format("woff2");
+  font-display: swap;
+  font-style: normal;
+  font-weight: 400;
+}
+
 @layer base {
   html {
     @apply font-sans leading-normal tracking-[-0.035px] text-gray-800 md:text-lg md:leading-[1.6];
@@ -33,6 +41,9 @@
 
   .page-home {
     @apply text-white;
+  }
+  .page-home[dir="rtl"] {
+    font-family: "Vazirmatn", sans-serif;
   }
   .page-home a[href] {
     @apply transition-opacity hover:opacity-70;

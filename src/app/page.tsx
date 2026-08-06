@@ -1,141 +1,194 @@
-import { allBlogPosts } from "content-collections"
+"use client"
+
 import dynamic from "next/dynamic"
-import Link from "next/link"
-import { Fragment, Suspense } from "react"
+import { useEffect, useState } from "react"
 import ErrorBoundary from "src/components/error-boundary"
-import Icon from "src/components/icon"
 import Squiggle from "src/components/squiggle"
 import { siteData } from "src/lib/content"
-import { formatDateFull } from "src/lib/format"
 
 const LazyVisual = dynamic(() => import("src/components/heat-distortion"))
 
+type Locale = "en" | "fa"
+
 type Role = {
   name: string
-  href?: string
+  nameFa: string
   period: string
+  periodFa: string
 }
 
 const roles: Role[] = [
   {
     name: "Iranicard",
+    nameFa: "ایرانیکارت",
     period: "2026 – Present",
+    periodFa: "۱۴۰۵ – اکنون",
   },
   {
     name: "ZarinPal",
+    nameFa: "زرین پال",
     period: "2024 – 2026",
+    periodFa: "۱۴۰۳ – ۱۴۰۵",
   },
   {
     name: "Mohaymen ICT",
+    nameFa: "مهیمن",
     period: "2022 – 2024",
+    periodFa: "۱۴۰۱ – ۱۴۰۳",
   },
 ]
 
-export default async function HomePage() {
-  const buildDate = formatDateFull(new Date())
+const translations = {
+  en: {
+    description:
+      "DevOps and SRE Engineer with 4+ years of experience designing, automating, and operating Kubernetes-based production environments, CI/CD platforms, and cloud infrastructure.",
+    cv: "CV",
+    projects: "Recent projects",
+    interests: "Recent interests",
+    interestsText:
+      "Secret management, observability, cloud-native technologies, distributed systems, and developer experience.",
+    download: "Download",
+    fullCv: "My full CV",
+    fullCvUrl: "https://flowcv.com/resume/bnt1j7n98emo",
+    and: "and",
+    social: { Email: "Email", GitHub: "GitHub", LinkedIn: "LinkedIn" },
+    switchLanguage: "تغییر زبان به فارسی",
+  },
+  fa: {
+    description:
+      "مهندس دواپس با ۴ سال سابقه در طراحی زیرساخت ابری، استقرار خودکار، مدیریت امن اطلاعات حساس و پایداری سرویس‌های حیاتی مالی.",
+    cv: "سابقه کاری",
+    projects: "پروژه‌های اخیر",
+    interests: "علایق اخیر",
+    interestsText:
+      "مدیریت سکرت‌ها، دسترس‌پذیری بالا، تکنولوژی های cloud-native، سیستم های توزیع شده، چند دیتاسنتری",
+    download: "دانلود",
+    fullCv: "رزومهٔ کامل من",
+    fullCvUrl:
+      "https://cvbuilder.me/Resume/fa/02427eed-824b-4c3f-95ba-2e42e25c9f34?template=Template8",
+    and: "و",
+    social: { Email: "ایمیل", GitHub: "گیت‌هاب", LinkedIn: "لینکدین" },
+    switchLanguage: "Switch language to English",
+  },
+} as const
+
+export default function HomePage() {
+  const [locale, setLocale] = useState<Locale>("en")
+  const isPersian = locale === "fa"
+  const text = translations[locale]
+
+  useEffect(() => {
+    const savedLocale = window.localStorage.getItem("locale")
+    if (savedLocale === "fa") setLocale("fa")
+  }, [])
+
+  useEffect(() => {
+    document.documentElement.lang = locale
+    document.documentElement.dir = isPersian ? "rtl" : "ltr"
+    window.localStorage.setItem("locale", locale)
+  }, [isPersian, locale])
 
   return (
-    <div className="page-home relative z-10 flex items-stretch overflow-x-hidden">
+    <main
+      className="page-home relative z-10 flex min-h-screen items-stretch overflow-x-hidden"
+      dir={isPersian ? "rtl" : "ltr"}
+      lang={locale}
+    >
       <style
-        dangerouslySetInnerHTML={{ __html: `html{background-color:#141414;}` }}
+        dangerouslySetInnerHTML={{ __html: "html{background-color:#141414;}" }}
       />
       <div className="relative z-20 p-4 sm:p-16">
         <section className="max-w-[30rem]">
-          <header className="mb-20 sm:mb-32">
+          <header className="mb-20 flex items-center justify-between sm:mb-32">
             <Squiggle />
+            <button
+              type="button"
+              className="text-xs opacity-75 transition-opacity hover:opacity-100"
+              onClick={() => setLocale(isPersian ? "en" : "fa")}
+              aria-label={text.switchLanguage}
+            >
+              {isPersian ? "EN" : "FA"}
+            </button>
           </header>
           <div className="mb-12">
-            <h1 className="mb-1">{siteData.title}</h1>
-            <ul className="flex space-x-2 text-xs opacity-75">
+            <h1 className={`mb-1 ${isPersian ? "font-semibold" : ""}`}>
+              {isPersian ? "علی میرزائی" : siteData.title}
+            </h1>
+            <ul className="flex gap-2 text-xs opacity-75">
               {siteData.socialLinks.map((link) => (
                 <li key={link.href}>
-                  <ExternalLink href={link.href} title={link.title} />
+                  <ExternalLink
+                    href={link.href}
+                    title={text.social[link.title as keyof typeof text.social]}
+                  />
                 </li>
               ))}
             </ul>
           </div>
           <div className="mb-12 text-balance">
-            <p>
-              DevOps and SRE Engineer with 4+ years of experience designing,
-              automating, and operating Kubernetes-based production
-              environments, CI/CD platforms, and cloud infrastructure.
-            </p>
+            <p>{text.description}</p>
           </div>
           <div className="mb-6">
-            <h2 className="mb-3 text-pink">CV</h2>
+            <h2 className="mb-3 text-pink">{text.cv}</h2>
             <ul>
               {roles.map((role) => (
                 <li className="relative flex" key={role.name}>
-                  <span className="mr-4 inline-block w-36 tabular-nums">
-                    {role.period}
+                  <span className="me-4 inline-block w-36 tabular-nums">
+                    {isPersian ? role.periodFa : role.period}
                   </span>
-                  {role.href ? (
-                    <a
-                      href={role.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span className="inline-block w-32">{role.name}</span>
-                      {role.href && (
-                        <span className="relative inline-block -rotate-45 select-none">
-                          <Icon name="arrow-right" width={14} height={14} />
-                        </span>
-                      )}
-                    </a>
-                  ) : (
-                    <span className="inline-block w-32">{role.name}</span>
-                  )}
+                  <span className="inline-block w-32">
+                    {isPersian ? role.nameFa : role.name}
+                  </span>
                 </li>
               ))}
             </ul>
           </div>
-          <Section title="Recent projects">
-            <ExternalLink title="Iranicard" href="https://www.iranicard.ir/" />,{" "},
-            <ExternalLink title="IranExchange" href="https://iranexchange.com/" />,{" "}
-            <ExternalLink title="Pateh" href="https://www.pateh.com/" />,{" "}
-            <ExternalLink title="Shepa" href="https://shepa.com/" />, and{" "}            
-            <ExternalLink title="ZarinBit" href="https://www.zarinbit.com/" />.
+          <Section title={text.projects}>
+            <ExternalLink title={isPersian ? "ایرانیکارت" : "Iranicard"} href="https://www.iranicard.ir/" />
+            {isPersian ? "،" : ","}{" "}
+            <ExternalLink title={isPersian ? "ایران اکسچنج" : "IranExchange"} href="https://iranexchange.com/" />
+            {isPersian ? "،" : ","}{" "}
+            <ExternalLink title={isPersian ? "پته" : "Pateh"} href="https://www.pateh.com/" />
+            {isPersian ? "،" : ","}{" "}
+            <ExternalLink title={isPersian ? "شپا" : "Shepa"} href="https://shepa.com/" /> {isPersian ? "" : ","}{" "}
+            {text.and}{" "}
+            <ExternalLink title={isPersian ? "زرین بیت" : "ZarinBit"} href="https://www.zarinbit.com/" />.
           </Section>
-          <Section title="Recent interests">
-            Secret management, observability, cloud-native technologies, distributed systems,
-            and developer experience.
-          </Section>
+          <Section title={text.interests}>{text.interestsText}</Section>
           <footer className="text-xs opacity-75">
             <p>
-              Download {" "}
-              <ExternalLink
-                title="My full CV"
-                href="https://flowcv.com/resume/bnt1j7n98emo"
-              />
-              .
+              {text.download}{" "}
+              <ExternalLink title={text.fullCv} href={text.fullCvUrl} />.
             </p>
           </footer>
         </section>
       </div>
-      <Suspense>
-        <div className="pointer-events-none absolute bottom-0 right-0 top-0 h-full w-2/3 select-none">
-          <ErrorBoundary fallback={null}>
-            <LazyVisual />
-          </ErrorBoundary>
-        </div>
-      </Suspense>
-    </div>
+      <div
+        className={`pointer-events-none absolute bottom-0 top-0 h-full w-2/3 select-none ${
+          isPersian ? "left-0 -scale-x-100" : "right-0"
+        }`}
+        aria-hidden="true"
+      >
+        <ErrorBoundary fallback={null}>
+          <LazyVisual />
+        </ErrorBoundary>
+      </div>
+    </main>
   )
 }
 
 function Section(props: { title: string; children: React.ReactNode }) {
-  const { title, children } = props
   return (
     <div className="mb-6">
-      <h2 className="mb-3 text-pink">{title}</h2>
-      <p>{children}</p>
+      <h2 className="mb-3 text-pink">{props.title}</h2>
+      <p>{props.children}</p>
     </div>
   )
 }
 
 function ExternalLink(props: { title: string; href: string }) {
   return (
-    <a href={props.href} target="_blank">
+    <a href={props.href} target="_blank" rel="noopener noreferrer">
       {props.title}
     </a>
   )
