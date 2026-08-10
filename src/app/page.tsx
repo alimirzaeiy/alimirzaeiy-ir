@@ -166,7 +166,7 @@ export default function HomePage() {
               {text.download}{" "}
               <ExternalLink title={text.fullCv} href={text.fullCvUrl} />.
             </p>
-            <p>
+            <p className="mt-2">
               <a href="mailto:info@alimirzaeiy.ir">info@alimirzaeiy.ir</a>
             </p>
           </footer>
